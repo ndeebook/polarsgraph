@@ -132,6 +132,8 @@ def create_node(
     if name is None:
         name = node_type.title()
     settings = settings or dict()
+    if node_type == 'input' and not (parent or settings.get('parent')):
+        raise ValueError('Input nodes can only be created inside a subgraph')
     while name in graph:
         if not auto_increment:
             raise ValueError(f'Node "{name}" already exists')

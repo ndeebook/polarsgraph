@@ -590,6 +590,14 @@ class PolarsGraph(QtWidgets.QWidget):
             if self.node_view.current_graph_stack
             else None)
 
+        # Root graph cannot have input nodes
+        if (node_type == 'input' and not parent and
+                not (settings or {}).get('parent')):
+            QtWidgets.QMessageBox.warning(
+                self, 'Error',
+                'Input nodes can only be created inside a subgraph.')
+            return None
+
         # Create node
         node = create_node(
             self.graph,
